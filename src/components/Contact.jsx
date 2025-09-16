@@ -1,35 +1,37 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+
 
 const Contact = () => {
   const [status, setStatus] = useState(null);
 
   const handleSubmit = async (event) => {
-    event.preventDefault(); // Prevents the default form submission and page reload
+    event.preventDefault();
 
     const form = event.target;
-    const data = new FormData(form);
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    setStatus("submitting");
 
     try {
-      const response = await fetch(form.action, {
-        method: form.method,
-        body: data,
+      const response = await fetch("/.netlify/functions/submit-form", {
+        method: "POST",
         headers: {
-          'Accept': 'application/json' // Formspree requires this header
-        }
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
       });
 
       if (response.ok) {
-        setStatus("SUCCESS");
-        // Reload the page after a short delay
-        setTimeout(() => {
-          window.location.reload();
-        }, 2000); // Reload after 2 seconds
+        setStatus("success");
+        form.reset();
       } else {
-        setStatus("ERROR");
+        setStatus("error");
       }
     } catch (error) {
-      setStatus("ERROR");
+      setStatus("error");
     }
   };
 
@@ -63,8 +65,6 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="bg-dark-nebula p-6 sm:p-8 rounded-xl shadow-lg border-2 border-transparent transition-all duration-300"
-          action="https://formspree.io/f/xpwjegpv"
-          method="POST"
           onSubmit={handleSubmit}
         >
           <div className="mb-4">
@@ -91,19 +91,22 @@ const Contact = () => {
               className="w-full p-3 sm:p-4 bg-deep-space rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-galaxy-blue text-sm sm:text-base"
             ></textarea>
           </div>
+
+          {status === 'success' && <p className="text-green-400 mb-4">Transmission successful! Thanks for your message.</p>}
+          {status === 'error' && <p className="text-red-400 mb-4">Error sending transmission. Please try again.</p>}
+
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             type="submit"
+            disabled={status === 'submitting'}
             className="w-full py-3 sm:py-4 rounded-md text-white font-semibold transition-all duration-300 text-sm sm:text-base"
             style={{
-              background:
-                "linear-gradient(45deg, var(--color-star-pink), var(--color-galaxy-blue))",
-              boxShadow:
-                "0 0 10px var(--color-star-pink), 0 0 20px var(--color-galaxy-blue)",
+              background: "linear-gradient(45deg, #e91e63, #03a9f4)",
+              boxShadow: "0 0 10px #e91e63, 0 0 20px #03a9f4",
             }}
           >
-            Send Transmission
+            {status === "submitting" ? "Sending..." : "Send Transmission"}
           </motion.button>
         </motion.form>
       </div>
