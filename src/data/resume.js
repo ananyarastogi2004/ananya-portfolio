@@ -11,7 +11,7 @@ export const resumeData = {
     bio: "As a final-year engineering student, I'm passionate about building and innovating. My mission is to design and create solutions that push the boundaries of technology.",
     profileImage: profile,
     location: "New Delhi, India",
-    email: "ananyarastogi.1703@gmail.com",
+    email: "ananyarastogi017@gmail.com",
     phone: "+91-7982474834",
   },
   socialLinks: [
@@ -30,8 +30,8 @@ export const resumeData = {
     {
       name: "Email",
       icon: "FaEnvelope",
-      url: "mailto:ananyarastogi.1703@gmail.com",
-      username: "ananyarastogi.1703@gmail.com",
+      url: "mailto:ananyarastogi017@gmail.com",
+      username: "ananyarastogi017@gmail.com",
     },
   ],
   skills: [
