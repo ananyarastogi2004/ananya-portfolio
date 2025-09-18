@@ -25,7 +25,7 @@ const Projects = () => {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className={`flex flex-col md:flex-row items-center gap-6 md:gap-12 p-6 md:p-10 rounded-xl shadow-lg border-2 border-transparent transition-all duration-300 hover:border-galaxy-blue ${
+              className={`flex flex-col md:flex-row items-center  bg-dark-nebula gap-6 md:gap-12 p-6 md:p-10 rounded-xl shadow-lg border-2 border-transparent transition-all duration-300 hover:border-galaxy-blue ${
                 index % 2 === 0 ? "md:flex-row-reverse" : "md:flex-row"
               }`}
             >

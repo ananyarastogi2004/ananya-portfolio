@@ -37,7 +37,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <p className="text-sm text-gray-500">
-          © 2025 Ananya Rastogi. All rights reserved.
+          © 2025 Ananya Rastogi
         </p>
       </div>
     </footer>

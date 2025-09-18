@@ -39,7 +39,6 @@ export const resumeData = {
     { name: "Python", icon: "FaPython", category: "programming" },
     { name: "HTML", icon: "FaHtml5", category: "programming" },
     { name: "CSS", icon: "FaCss3Alt", category: "programming" },
-    { name: "Javascript", icon: "FaJs", category: "programming" },
     { name: "Flask", icon: "SiFlask", category: "frameworks" },
     { name: "Pandas", icon: "SiPandas", category: "libraries" },
     { name: "NumPy", icon: "SiNumpy", category: "libraries" },
@@ -130,7 +129,7 @@ export const resumeData = {
         "A centralised platform showcasing college events with categorisation, real-time updates, and automated Instagram integration.",
       longDescription:
         "Campus Line-Up is a centralised platform showcasing college events with categorisation, real-time updates, and automated Instagram integration. I contributed as a core developer by designing responsive frontend components in React.js and implementing select backend features for seamless data flow and dynamic content rendering.",
-      tech: ["MERN Stack", "React.js"],
+      tech: ["MERN Stack"],
       github: "https://github.com/ananyarastogi2004/campusLine-up",
       demo: "",
       image: campus,
